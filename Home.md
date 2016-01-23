@@ -70,6 +70,41 @@ Paths can reference both simple and nested data:
       <p>{{ address.city }}</p>
     </template>
 
+Some DOM attributes can't have invalid values, so Stamp supports appending
+a trailing "-" to an attribute that will be removed when the template is expanded.
+For example:
+
+    <img src-="{{ image.url }}">
+
+The trailing "-" on the `src` attribute will be removed upon template expansion.
+
+### Iteration
+
+Stamp allows iterating over both Objects and Arrays. Stamp use a `data-` attribute to control
+iteration, of the form:
+
+    data-repeat-name[-index]="{{ path }}"
+
+For example, given the data:
+
+    var characters = ["Amy", "Leela", "Fry", "Zoidberg", "Hermes", "Bender"];
+
+The following template will loop over all the characters and emit an `<li>` element for each one:
+
+    <template>
+      <ul data-repeat-firstname="{{ characters }}">
+        <li>{{ firstname }}</li>
+      </ul>
+    </template>
+
+If you want to use a different name for the index you can supply that
+as an optional [-name] postfix to the attribute.
+
+      <div data-repeat-firstname-index="{{ characters }}">
+        <p>{{ index }}. {{ firstname }}</p>
+      </div>
+
+
 
 ## API
 
