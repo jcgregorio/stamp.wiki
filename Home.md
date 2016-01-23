@@ -202,7 +202,7 @@ to reference. It supports only a single method:
   * `expandAndDistribute(ele, state, source)` - Expand ele with the values in state, then distribute
      nodes in source within the result.
   * `elementExpand(ele, id, state)` - state is optional, if not provided then 'ele' is used.
-     id is optional, if not provided then ele.__.name is used.
+     id is optional, if not provided then `ele.__.name` is used.
      Presumes that ele is a custom element created with newElement, i.e.
-     that ele.__.context will be a Context object, and that
-     ele.__.name will be the element name. 
+     that `ele.__.context` will be a Context object, and that
+     `ele.__.name` will be the element name. 
