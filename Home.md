@@ -193,8 +193,16 @@ to reference. It supports only a single method:
      When descending into nested templates, i.e. a data-repeat- template then
      '^' is added to the child state as a way to access the data in the
      parent's scope.
-
-  * `` - 
-  * `` - 
-  * `` - 
-  * `` - 
+  * `expandInto(target, ele, state)` - Expand the template 'ele' with 'state' and then replace all the children
+     of 'target' with the expanded content. 
+  * `newElement(name, proto)` - Utility function for creating a custom element.
+     Where name is the name of the custom element and proto is an object to use as the elements prototype.
+  * `distribute(targets, source)` -  Look for <host-content> elements in target and use their select's to pick
+     nodes from source to replace it with. 
+  * `expandAndDistribute(ele, state, source)` - Expand ele with the values in state, then distribute
+     nodes in source within the result.
+  * `elementExpand(ele, id, state)` - state is optional, if not provided then 'ele' is used.
+     id is optional, if not provided then ele.__.name is used.
+     Presumes that ele is a custom element created with newElement, i.e.
+     that ele.__.context will be a Context object, and that
+     ele.__.name will be the element name. 
