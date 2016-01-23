@@ -54,7 +54,7 @@ that the actual delimeters include the space before and after, so
 the double moustaches is called the path, and can either be simple, or
 a more complex path of "." separated elements. For example, given the data:
 
-~~~~
+~~~~Javascript
 {
   name: "Planet Express",
   address: {
@@ -66,7 +66,7 @@ a more complex path of "." separated elements. For example, given the data:
 
 Paths can reference both simple and nested data:
 
-~~~~
+~~~~HTML
 <template>
   <p>{{ name }}</p>
   <p>{{ address.street }}</p>
@@ -77,7 +77,7 @@ Some DOM attributes can't have invalid values, so Stamp supports appending
 a trailing "-" to an attribute that will be removed when the template is expanded.
 For example:
 
-~~~~
+~~~~JavaScript
 <img src-="{{ image.url }}">
 ~~~~
 
@@ -93,12 +93,12 @@ data-repeat-name[-index]="{{ path }}"
 ~~~~
 For example, given the data:
 
-~~~~
+~~~~JavaScript
 var characters = ["Amy", "Leela", "Fry", "Zoidberg", "Hermes", "Bender"];
 ~~~~
 The following template will loop over all the characters and emit an `<li>` element for each one:
 
-~~~~
+~~~~HTML
 <template>
   <ul data-repeat-firstname="{{ characters }}">
     <li>{{ firstname }}</li>
@@ -109,7 +109,7 @@ The following template will loop over all the characters and emit an `<li>` elem
 If you want to use a different name for the index you can supply that
 as an optional [-name] postfix to the attribute.
 
-~~~~
+~~~~HTML
 <div data-repeat-firstname-index="{{ characters }}">
   <p>{{ index }}. {{ firstname }}</p>
 </div>
