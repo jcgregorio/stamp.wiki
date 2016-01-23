@@ -174,6 +174,12 @@ add as many `^`'s as you need:
 
 ## API
 
-This document describes the format that it understands, i.e. the
-attributes and the format of their values that Stamp uses to drive
-expansion.     
+### Context
+
+`Stamp.Context` is a utilty object to capture the document context of the script
+tag that instantiated the Context. Useful for getting access to assets in HTML Imports.
+It needs to be instantiated in the same context as the `<template>` elements it is going
+to reference. It supports only a single method:
+
+  * `import(id)` - Creates a copy of the template node that can be inserted into the current document.
+
