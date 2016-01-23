@@ -45,8 +45,14 @@ The expansion will look like:
 ```HTML
 <p><a href="http://example.com">Hello World</a>!</p>
 ```
-## Mechanics
+
 ## Format
+
+Stamp uses the double moustache to delineate templated values. Note
+that the actual delimeters include the space before and after, so
+`{{foo}}` won't be recognized, but `{{ foo }}` will be.
+
+
 ## API
 
 This document describes the format that it understands, i.e. the
