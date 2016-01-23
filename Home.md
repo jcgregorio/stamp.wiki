@@ -96,13 +96,13 @@ For example, given the data:
 ~~~~JavaScript
 var characters = ["Amy", "Leela", "Fry", "Zoidberg", "Hermes", "Bender"];
 ~~~~
-The following template will loop over all the characters and emit an `<li>` element for each one:
+The following template will loop over all the characters and emit a `<p>` element for each one. Since we are looping over an Array the index variable `i` is available for expansion.
 
 ~~~~HTML
 <template>
-  <ul data-repeat-firstname="{{ characters }}">
-    <li>{{ firstname }}</li>
-  </ul>
+  <div data-repeat-firstname="{{ characters }}">
+    <p>{{ i }}. {{ firstname }}</p>
+  </div>
 </template>
 ~~~~
 
@@ -115,6 +115,42 @@ as an optional [-name] postfix to the attribute.
 </div>
 ~~~~
 
+The format for iterating over Objects is identical. The only difference in
+behavior is that instead of "i" for index, the state variable "key" is used.
+
+~~~~HTML
+<ul data-repeat-value="{{ some.object }}">
+  <li>{{ key }}: {{ value }}</li>
+</ul>
+~~~~
+
+If you want to use a different name for the key you can supply that
+as an optional [-name] postfix to the attribute.
+
+~~~~HTML
+<ul data-repeat-value-mykey="{{ some.object }}">
+  <li>{{ mykey }}: {{ value }}</li>
+</ul>
+~~~~
+
+Both types of loops can be nested:
+
+~~~~JavaScript
+  data: [
+    ["a", "b", "c"],
+    ["1", "2", "3"],
+  ]
+~~~~
+
+~~~~HTML
+  <div data-repeat-row="{{ data  }}">
+    <p>Row {{ i }}
+      <ol data-repeat-value="{{ row }}">
+        <li>{{ value }}</li>
+      </ol>
+    </p>
+  </div>
+~~~~
 
 ## API
 
