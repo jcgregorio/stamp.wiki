@@ -206,3 +206,5 @@ to reference. It supports only a single method:
      Presumes that ele is a custom element created with newElement, i.e.
      that `ele.__.context` will be a Context object, and that
      `ele.__.name` will be the element name. 
+
+See the `How_to_use.html` file for examples of these functions in action.
