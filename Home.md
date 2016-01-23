@@ -152,6 +152,26 @@ Both types of loops can be nested:
   </div>
 ~~~~
 
+When using loops you can use the path `^` to reference data up one level of nesting, and you can
+add as many `^`'s as you need:
+
+~~~~JavaScript
+  data: [
+    ["a", "b", "c"],
+    ["1", "2", "3"],
+  ]
+~~~~
+
+~~~~HTML
+  <div data-repeat-row-rownum="{{ data  }}">
+    <p>
+      <ol data-repeat-value="{{ row }}">
+        <li>{{ value }} appears in row {{ ^.rownum }}</li>
+      </ol>
+    </p>
+  </div>
+~~~~
+
 ## API
 
 This document describes the format that it understands, i.e. the
