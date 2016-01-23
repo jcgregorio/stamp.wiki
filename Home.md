@@ -50,7 +50,25 @@ The expansion will look like:
 
 Stamp uses the double moustache to delineate templated values. Note
 that the actual delimeters include the space before and after, so
-`{{foo}}` won't be recognized, but `{{ foo }}` will be.
+`{{foo}}` won't be recognized, but `{{ foo }}` will be. The value inside
+the double moustaches is called the path, and can either be simple, or
+a more complex path of "." separated elements. For example, given the data:
+
+    {
+      name: "Planet Express",
+      address: {
+        street: "123 Main St.",
+        city: "New New York",
+      }
+    }
+
+Paths can reference both simple and nested data:
+
+    <template>
+      <p>{{ name }}</p>
+      <p>{{ address.street }}</p>
+      <p>{{ address.city }}</p>
+    </template>
 
 
 ## API
