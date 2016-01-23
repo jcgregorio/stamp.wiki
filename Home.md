@@ -183,3 +183,18 @@ to reference. It supports only a single method:
 
   * `import(id)` - Creates a copy of the template node that can be inserted into the current document.
 
+### Stamp
+
+`Stamp` exposes the following functions:
+
+  * `appendChildren(ele, nodes)` - Append all the elements in 'nodes' as children of 'ele'.
+  * `expand(ele, state)` - Expand all the double moustaches found in the node
+    'ele' and all its children against the data in 'state'.
+     When descending into nested templates, i.e. a data-repeat- template then
+     '^' is added to the child state as a way to access the data in the
+     parent's scope.
+
+  * `` - 
+  * `` - 
+  * `` - 
+  * `` - 
